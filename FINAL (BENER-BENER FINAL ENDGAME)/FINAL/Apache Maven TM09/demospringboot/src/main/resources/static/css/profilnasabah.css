@@ -1,0 +1,22 @@
+body {
+    background-color: #f5f5f5;
+}
+
+.profile-wrapper {
+    margin-top: 40px;
+}
+
+.profile-card {
+    border-radius: 20px;
+    background: #ffffff;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.profile-card h4 {
+    font-weight: 600;
+}
+
+.btn-warning, .btn-outline-danger {
+    border-radius: 10px;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Saldo Minimum Giro</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    <!-- Pakai CSS yang sama dengan home nasabah biar nuansanya mirip -->
+    <link rel="stylesheet" href="/css/homenasabah.css">
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .saldo-card {
+            border-radius: 20px;
+            background: #ffffff;
+            padding: 24px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+        .label-kecil {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/homenasabah}">
+            <img src="/Image/logo_kuning.png" alt="Logo" height="60">
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+            <a th:href="@{/nasabah/profil}"
+            class="fw-bold me-4 fs-4 text-dark text-decoration-none">PROFIL</a>
+
+            <a th:href="@{/logout/nasabah}"
+            class="btn btn-danger px-4 fw-bold"
+            style="border-radius: 12px;">Log out</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="saldo-card">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="mb-1">Saldo Minimum Rekening Giro</h4>
+                    <div class="label-kecil">
+                        No. Rekening:
+                        <span th:text="${rekening.noRek}">8252400001</span> ·
+                        Jenis:
+                        <span th:text="${rekening.jenisRekening}">GIRO</span>
+                    </div>
+                </div>
+
+                <a th:href="@{/homenasabah}" class="btn btn-outline-secondary btn-sm">
+                    Kembali ke Home
+                </a>
+            </div>
+
+            <hr>
+
+            <!-- Info saldo -->
+            <div class="row mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="label-kecil">Saldo Sekarang</div>
+                    <h3>
+                        Rp <span th:text="${saldo}">0</span>
+                    </h3>
+                </div>
+                <div class="col-md-6">
+                    <div class="label-kecil">Saldo Minimum yang Disyaratkan</div>
+                    <h3>
+                        Rp <span th:text="${saldoMinimum}">1000000</span>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Status: memenuhi / tidak -->
+            <div th:if="${memenuhi}" class="alert alert-success">
+                <strong>Selamat!</strong> Saldo rekening giro Anda sudah
+                <strong>memenuhi</strong> ketentuan saldo minimum.
+            </div>
+
+            <div th:unless="${memenuhi}" class="alert alert-warning">
+                <strong>Perhatian!</strong> Saldo rekening giro Anda
+                <strong>belum memenuhi</strong> saldo minimum.<br>
+                Anda perlu menambah saldo sebesar:
+                <strong>
+                    Rp <span th:text="${saldoMinimum - saldo}">0</span>
+                </strong>
+                agar memenuhi ketentuan saldo minimum.
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

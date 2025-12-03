@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Nasabah</title>
+
+    <link rel="stylesheet" th:href="@{/css/signup.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="signup-bg">
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+
+        <!-- LOGO BaDigi -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img th:src="@{/Image/logo_kuning.png}" alt="BaDigi Logo" height="70">
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/signup/nasabah}">Sign Up Nasabah</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/signin/nasabah}">Sign In Nasabah</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/signin/admin}">Sign In Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card signup-card p-4 shadow">
+                <h3 class="text-center mb-4">Sign In Nasabah</h3>
+
+                <!-- FORM LOGIN NASABAH -->
+                <form th:action="@{/signin/nasabah}" method="post" class="form-group">
+
+                    <!-- ID -->
+                    <div class="mb-3">
+                        <label for="id" class="form-label">Masukkan ID Akun</label>
+                        <input type="text" id="id" name="id" class="form-control" required>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="text" id="password" name="password" class="form-control" required>
+                    </div>
+
+                    <!-- PIN -->
+                    <div class="mb-3">
+                        <label for="pin" class="form-label">PIN</label>
+                        <input type="password" id="pin" name="pin" maxlength="6" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        Sign In
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

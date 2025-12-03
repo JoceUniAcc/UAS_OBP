@@ -1,0 +1,47 @@
+body {
+    background-color: #f5f7fa;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar-brand img {
+    height: 55px;
+}
+
+.page-title {
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.card {
+    border-radius: 18px;
+    border: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+thead {
+    background-color: #d9f2e6;
+}
+
+thead th {
+    font-weight: 600;
+}
+
+.btn-riwayat {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.btn-riwayat:hover {
+    background-color: #0b5ed7;
+    color: #fff;
+}
+
+.btn-hapus {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn-hapus:hover {
+    background-color: #bb2d3b;
+    color: #fff;
+}

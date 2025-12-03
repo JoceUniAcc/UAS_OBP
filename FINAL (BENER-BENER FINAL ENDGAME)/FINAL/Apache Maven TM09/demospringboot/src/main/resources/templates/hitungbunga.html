@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hitung Bunga Tabungan</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+
+<!-- NAVBAR SEDERHANA -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/homenasabah}">
+            <img th:src="@{/Image/logo_kuning.png}" alt="Logo" height="50">
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+            <a th:href="@{/homenasabah}"
+            class="me-4 text-decoration-none fw-bold fs-5">Home</a>
+
+            <a th:href="@{/logout/nasabah}"
+            class="btn btn-danger px-4 fw-bold" style="border-radius: 12px;">Log out</a>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                <div class="card shadow-sm p-4">
+                    <h3 class="mb-3 text-center">Bunga Tabungan</h3><br>
+
+                    <div class="mb-3">
+                        <p class="mb-1">
+                            <strong>Suku Bunga Tahunan:</strong>
+                            <span th:text="${rateTahunan}">3</span>% per tahun
+                        </p>
+                    </div>
+                    <br>
+
+                    <!-- TABEL SIMULASI -->
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-warning">
+                        <tr>
+                            <th>Periode</th>
+                            <th>Perkiraan Bunga</th>
+                            <th>Perkiraan Saldo Akhir</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>1 Bulan</td>
+                            <td>
+                                Rp <span th:text="${#numbers.formatInteger(bungaPerBulan, 0, 'POINT')}">0</span>
+                            </td>
+                            <td>
+                                Rp <span th:text="${#numbers.formatInteger(saldoSebulan, 0, 'POINT')}">0</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1 Tahun</td>
+                            <td>
+                                Rp <span th:text="${#numbers.formatInteger(bungaPerTahun, 0, 'POINT')}">0</span>
+                            </td>
+                            <td>
+                                Rp <span th:text="${#numbers.formatInteger(saldoSetahun, 0, 'POINT')}">0</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

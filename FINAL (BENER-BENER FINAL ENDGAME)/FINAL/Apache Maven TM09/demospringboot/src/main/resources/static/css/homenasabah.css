@@ -1,0 +1,29 @@
+
+
+/* Main card */
+.account-card {
+    background: #F7A716;
+    padding: 40px 50px;
+    border-radius: 40px;
+}
+
+/* Saldo font */
+.saldo-section h2 {
+    font-size: 45px;
+}
+
+/* Menu icon */
+.menu-circle {
+    width: 60px;
+    height: 60px;
+    background: rgb(10, 59, 4);
+    border-radius: 50%;
+    margin: auto;
+}
+
+/* Menu text */
+.menu-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/signup.css}">
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img th:src="@{/Image/logo_kuning.png}" alt="BaDigi Logo" height="70">
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+            <a th:href="@{/admin/home}" class="nav-link me-3">Kelola Nasabah</a>
+            <a th:href="@{/logout/admin}" class="btn btn-danger px-4 fw-bold" style="border-radius: 12px;">
+                Log out
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card signup-card p-4 shadow">
+
+                <h3 class="text-center mb-4">Profil Admin</h3>
+
+                <form th:action="@{/admin/profil/update}" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label">Nama</label>
+                        <input type="text" class="form-control" th:value="${admin.nama}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" name="email" th:value="${admin.email}">
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        Simpan Perubahan
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

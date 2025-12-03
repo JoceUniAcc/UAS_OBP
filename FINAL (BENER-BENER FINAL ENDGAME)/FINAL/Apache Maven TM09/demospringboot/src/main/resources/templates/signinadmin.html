@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/signup.css}">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="signup-bg">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img th:src="@{/Image/logo_kuning.png}" alt="BaDigi Logo" height="70">
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" th:href="@{/signup/nasabah}">Sign Up Nasabah</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/signin/nasabah}">Sign In Nasabah</a></li>
+                <li class="nav-item"><a class="nav-link active" th:href="@{/signin/admin}">Sign In Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- CARD LOGIN -->
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card signup-card p-4 shadow">
+
+                <h3 class="text-center mb-4">Sign In Admin</h3>
+
+                <!-- FORM LOGIN ADMIN -->
+                <form th:action="@{/signin/admin}" th:object="${admin}" method="post" class="form-group">
+
+                    <!-- ID ADMIN -->
+                    <div class="mb-3">
+                        <label for="id" class="form-label">ID Admin</label>
+                        <input type="text" id="id" th:field="*{id}" class="form-control" required>
+                    </div>
+
+                    <!-- NAMA ADMIN -->
+                    <div class="mb-3">
+                        <label for="nama" class="form-label">Nama Admin</label>
+                        <input type="text" id="nama" th:field="*{nama}" class="form-control" required>
+                    </div>
+
+                    <!-- PASSWORD ADMIN -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="text" id="password" th:field="*{password}" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        Sign In
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

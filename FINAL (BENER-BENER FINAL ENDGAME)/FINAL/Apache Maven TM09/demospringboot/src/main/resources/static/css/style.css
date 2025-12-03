@@ -1,0 +1,169 @@
+* {padding:0; margin:0}
+
+header {
+    width:900px; 
+    background-color: rgb(112, 166, 148); 
+    padding: 25px; 
+    margin: auto; 
+    color: rgb(255, 255, 255);
+    text-align: center;
+}
+
+menu {
+    width: 900px; 
+    background: #db3434; 
+    padding: 25px; 
+    margin: auto; 
+    color: red;
+}
+
+body {
+    background: rgb(24, 48, 55);
+    font-family: Arial;
+    color: black;
+    margin-top: 25px;
+}
+
+menu a {
+    color:rgb(255, 240, 240); 
+    text-decoration: none; 
+    margin: 0 20px 0 0
+}
+
+menu a :hover {
+    text-decoration: underline; 
+    color: red;
+    text-decoration: none;
+}
+
+article {
+    width: 900px;
+    background:rgb(249, 210, 182);
+    padding: 25px;
+    margin: auto;
+    text-align: justify;
+}
+
+article h1 {
+    margin: 0 0 10px 0;
+    color: black;
+}
+
+article p {
+    margin: 0 0 25px 0
+}
+
+article h2 {
+    text-align: center;
+    color: blueviolet;
+}
+
+article h4 {
+    background-color: rgb(255, 154, 2);
+    color: white;
+    padding: 30px;
+    margin: 30px 0 60px 0;
+}
+
+article img {
+    float: left;
+    margin: 0 25px 15px 0;
+    width: 300px;
+    height: 200px;
+}
+
+h1,i {
+    text-align: center;
+    color: rgb(255, 255, 255);
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+img {
+    width: 400px;
+    height: 300px;
+    margin: 0 0 0 430px;
+}
+
+h3 {
+    text-align: center;
+    background-color: rgb(224, 151, 15);
+    color: white;
+    padding: 10px 25px;
+    margin: 0 157px 0 157px
+}
+
+footer {
+    width: 900px;
+    background: aquamarine;
+    padding: 25px;
+    margin: auto;
+    text-align: center;
+}
+
+/**===============================================*/
+/*login.html*/
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  display: block;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+form.form-group {
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 350px;
+}
+
+form.form-group::before {
+  content: "FORM LOGIN";
+  display: block;
+  font-weight: bold;
+  font-size: 22px;
+  margin-bottom: 25px;
+  color: #111;
+}
+
+label.form-label {
+  display: block;
+  text-align: left;
+  color: #444;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+button.btn.btn-primary {
+  background: linear-gradient(45deg, #4a90e2, #8e44ad);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 0;
+  width: 100%;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+button.btn.btn-primary:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}

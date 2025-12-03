@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Transfer</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm">
+    <a class="navbar-brand d-flex align-items-center" th:href="@{/homenasabah}">
+        <img th:src="@{/Image/logo_kuning.png}" alt="Logo" height="50">
+    </a>
+
+    <div class="ms-auto d-flex align-items-center">
+        <a th:href="@{/homenasabah}" class="me-4 text-decoration-none fw-bold fs-5">Home</a>
+        <a th:href="@{/logout/nasabah}" class="btn btn-danger px-4 fw-bold" style="border-radius: 12px;">
+            Log out
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4 shadow">
+                <h3 class="mb-3 text-center">Transfer</h3>
+
+                <form th:action="@{/nasabah/transfer}" method="post">
+
+                    <!-- Rekening Tujuan -->
+                    <div class="mb-3">
+                        <label class="form-label">Rekening Tujuan</label>
+                        <select class="form-select" name="noRekTujuan" required>
+                            <option value="" disabled selected>Pilih rekening tujuan</option>
+                            <option th:each="rek : ${semuaRekening}"
+                                    th:value="${rek.noRek}"
+                                    th:text="${rek.noRek} + ' - ' + ${rek.nasabah.nama}">
+                                8252400002 - Contoh Nama
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Jumlah -->
+                    <div class="mb-3">
+                        <label class="form-label">Jumlah (Rp)</label>
+                        <input type="text" class="form-control" name="jumlah" required>
+                    </div>
+
+                    <!-- Jenis Transaksi -->
+                    <div class="mb-3">
+                        <label class="form-label">Jenis Transaksi</label>
+                        <select class="form-select" name="jenisTransaksi" required>
+                            <option value="INVESTASI">Investasi</option>
+                            <option value="PEMBELIAN">Pembelian</option>
+                            <option value="TRANSFER KEKAYAAN">Transfer Kekayaan</option>
+                            <option value="LAINNYA">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 fw-bold">Transfer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:if="${statusMessage}">
+    <script th:inline="javascript">
+        alert('[[${statusMessage}]]');
+    </script>
+</div>
+
+</body>
+</html>

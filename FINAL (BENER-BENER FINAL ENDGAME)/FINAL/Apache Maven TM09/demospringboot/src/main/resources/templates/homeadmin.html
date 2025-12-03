@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/homeadmin.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="/Image/logo_kuning.png" alt="Logo">
+    </a>
+
+    <div class="ms-auto d-flex align-items-center">
+        <!-- LINK KE PROFIL ADMIN -->
+        <a th:href="@{/admin/profil}"
+            class="fw-bold me-4 fs-5 text-dark text-decoration-none">
+            PROFIL
+        </a>
+
+        <!-- LOGOUT ADMIN -->
+        <a th:href="@{/logout/admin}"
+            class="btn btn-danger px-4 fw-bold" style="border-radius: 12px;">
+            Log out
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <h2 class="page-title">Data Nasabah</h2>
+
+    <form class="row mb-3" th:action="@{/admin/home}" method="get">
+        <div class="col-md-4">
+            <input type="text" name="keyword" class="form-control" placeholder="Cari Nasabah / Nomor Rekening" th:value="${keyword}">
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary me-2">Cari</button>
+            <!-- Tombol reset: kembali ke /admin/home tanpa parameter -->
+            <a th:href="@{/admin/home}" class="btn btn-secondary">Reset</a>
+        </div>
+    </form>
+
+    <div class="card p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">No. Rekening</th>
+                        <th style="width: 30%;">Nama Nasabah</th>
+                        <th style="width: 15%;">Jenis Rekening</th>
+                        <th style="width: 20%;">Riwayat Transaksi</th>
+                        <th style="width: 20%;">Hapus Rekening</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- rekeningList: List<Rekening> dari controller -->
+                    <tr th:each="rek : ${rekeningList}">
+                        <td th:text="${rek.noRek}">8252400001</td>
+                        <td th:text="${rek.nasabah.nama}">Nama Nasabah</td>
+                        <td th:text="${rek.jenisRekening}">TABUNGAN</td>
+
+                        <!-- Tombol lihat riwayat -->
+                        <td>
+                            <a th:href="@{|/admin/riwayat/${rek.noRek}|}"
+                            class="btn btn-sm btn-riwayat">
+                                Lihat Riwayat
+                            </a>
+                        </td>
+
+                        <!-- Tombol hapus rekening -->
+                        <td>
+                            <form th:action="@{|/admin/rekening/delete/${rek.noRek}|}"
+                                method="post" class="d-inline"
+                                onsubmit="return confirm('Yakin ingin menghapus rekening ini beserta transaksinya?');">
+                                <button type="submit" class="btn btn-sm btn-hapus">
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <!-- kalau kosong -->
+                    <tr th:if="${#lists.isEmpty(rekeningList)}">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            Belum ada rekening yang terdaftar.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

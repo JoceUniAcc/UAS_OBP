@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Setor Saldo</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm">
+    <a class="navbar-brand d-flex align-items-center" th:href="@{/homenasabah}">
+        <img th:src="@{/Image/logo_kuning.png}" alt="Logo" height="50">
+    </a>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card p-4 shadow">
+                <h4 class="mb-3">Setor Saldo</h4>
+
+                <p class="text-muted">
+                    Saldo saat ini:
+                    Rp <span th:text="${rekening.saldo}">0</span>
+                </p>
+
+                <form th:action="@{/nasabah/setor}" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label">Jumlah Setor (Rp)</label>
+                        <input type="text" class="form-control" name="jumlah" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 mb-2">Setor</button>
+
+                    <a th:href="@{/homenasabah}" class="btn btn-secondary w-100">Batal</a>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

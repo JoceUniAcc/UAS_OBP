@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Nasabah</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/homenasabah.css}">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 py-3 shadow-sm">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <img th:src="@{/Image/logo_kuning.png}" alt="Logo" height="60">
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+            <!-- tombol Profil -->
+            <a th:href="@{/nasabah/profil}"
+            class="fw-bold me-4 fs-4 text-dark text-decoration-none">PROFIL</a>
+
+            <!-- Logout -->
+            <a th:href="@{/nasabah/logout}" class="btn btn-danger px-4 fw-bold" style="border-radius: 12px;">Log out</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="account-card shadow">
+            <div class="row">
+                <div class="col-12 d-flex justify-content-between">
+                    <!-- Nomor Rekening -->
+                    <h4 class="text-white fw-light">
+                        Nomor Rekening:
+                        <span th:text="${rekening.noRek}">8252400001</span>
+                    </h4>
+
+                    <!-- Jenis Rekening -->
+                    <h4 class="text-white fw-light"
+                        th:text="'Rekening ' + ${jenisRekening}">
+                        Rekening TABUNGAN
+                    </h4>
+                </div>
+            </div>
+
+            <div class="saldo-section mt-4">
+                <h6 class="text-white fw-light">Total Saldo</h6>
+                <h2 class="text-white fw-bold">
+                    Rp <span th:text="${rekening.saldo}">0</span>
+                </h2>
+            </div>
+
+            <!-- MENU ICONS -->
+            <div class="menu-row d-flex justify-content-around mt-5">
+
+                <!-- 1) Hitung Bunga (untuk TABUNGAN) -->
+                <a class="text-center text-decoration-none text-white"
+                th:if="${jenisRekening} != 'GIRO'"
+                th:href="@{/nasabah/hitung-bunga}">
+                    <div class="menu-circle"></div>
+                    <p class="menu-text mt-2">Hitung Bunga</p>
+                </a>
+
+                <!-- 1) Saldo Minimum (untuk GIRO) -->
+                <a class="text-center text-decoration-none text-white"
+                th:if="${jenisRekening} == 'GIRO'"
+                th:href="@{/nasabah/saldo-minimum}">
+                    <div class="menu-circle"></div>
+                    <p class="menu-text mt-2">Saldo Minimum</p>
+                </a>
+
+                <!-- 2) Setor -->
+                <a class="text-center text-decoration-none text-white"
+                th:href="@{/nasabah/setor}">
+                    <div class="menu-circle"></div>
+                    <p class="menu-text mt-2">Setor</p>
+                </a>
+
+                <!-- 3) Transfer -->
+                <a class="text-center text-decoration-none text-white"
+                th:href="@{/nasabah/transfer}">
+                    <div class="menu-circle"></div>
+                    <p class="menu-text mt-2">Transfer</p>
+                </a>
+
+                <!-- 4) Riwayat -->
+                <a class="text-center text-decoration-none text-white"
+                th:href="@{/nasabah/riwayat}">
+                    <div class="menu-circle"></div>
+                    <p class="menu-text mt-2">Riwayat</p>
+                </a>
+
+            </div> <!-- end menu-row -->
+        </div>
+    </div>
+
+</body>
+</html>
